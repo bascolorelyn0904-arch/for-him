@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page" id="p1">
+    <h1>Hi 😊</h1>
+    <p>I made this for you.</p>
+    <button onclick="start()">Start</button>
+</div>
+
+<div class="page hidden" id="p2">
+    <p>Sa totoo lang, hindi ko alam kung paano ko ipapaliwanag, pero salamat…</p>
+    <button onclick="next('p3')">Next ❤️</button>
+</div>
+
+<div class="page hidden" id="p3">
+    <p>kasi dumating ka sa panahon na pagod na akong masaktan.</p>
+    <button onclick="next('p4')">Next ❤️</button>
+</div>
+
+<div class="page hidden" id="p4">
+    <p>Hindi mo ako minadali, hindi mo ako pinilit—</p>
+    <button onclick="next('p5')">Next ❤️</button>
+</div>
+
+<div class="page hidden" id="p5">
+    <p>minahal mo lang ako nang tahimik at totoo.</p>
+    <button onclick="next('p6')">Next ❤️</button>
+</div>
+
+<div class="page hidden" id="p6">
+    <p>At ngayon, gusto kong sabihin na pinipili kita,</p>
+    <button onclick="next('p7')">Next ❤️</button>
+</div>
+
+<div class="page hidden" id="p7">
+    <p>hindi dahil kailangan, kundi dahil gusto ko…</p>
+    <button onclick="next('p8')">Next ❤️</button>
+</div>
+
+<div class="page hidden" id="p8">
+    <h2>Dahil MAHAL kita.</h2>
+    <button onclick="next('p9')">Next ❤️</button>
+</div>
+
+<div class="page hidden" id="p9">
+    <p>Gusto ko lang sagutin yung tanong mo para hindi kana maguluhan,</p>
+    <button onclick="next('p10')">Next ❤️</button>
+</div>
+
+<div class="page hidden" id="p10">
+    <p>malungkot, at maramdaman mo na ikaw lang ang gusto ko.</p>
+    <button onclick="next('p11')">Next ❤️</button>
+</div>
+
+<div class="page hidden" id="p11">
+    <h2>At yung sagot ko ay......</h2>
+    <button onclick="showFinal()">Reveal ❤️</button>
+</div>
+
+<div class="page hidden" id="final">
+    <div class="hearts"></div>
+
+    <h1 class="yes">YES.</h1>
+    <p class="official">Tayo na, bubby. I love you! 💖</p>
+    <p class="date">February 07, 2026</p>
+
+    <img src="photo.jpg" class="photo">
+
+    <h2 class="names">Sir John Michael ❤️ Ma'am Lor</h2>
+</div>
+
+<script>
+function start() {
+    document.getElementById("bgMusic").play();
+    next('p2');
+}
+
+function next(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function showFinal() {
+    next('final');
+    startHearts();
+}
+
+function startHearts() {
+    const container = document.querySelector('.hearts');
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
